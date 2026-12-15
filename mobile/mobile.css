@@ -1,0 +1,19 @@
+.offline-shell .side-bottom,
+.offline-shell .topbar-actions,
+.offline-shell .trust,
+.offline-shell .hero-chips span:last-child,
+.offline-shell .page-heading > div > p {
+ display: none;
+}
+.offline-shell {
+ padding-top: env(safe-area-inset-top);
+ padding-bottom: env(safe-area-inset-bottom);
+}
+.offline-shell .sidebar { padding-inline: 14px; }
+.offline-shell .workspace .topbar { min-height: 44px; }
+.log article{border-top:1px solid var(--line);padding:16px 0;line-height:1.55;overflow-wrap:anywhere}
+.log h3{margin:5px 0}.log small,.log p{color:#abb6c5}.log b{color:var(--lime)}
+.rollback{margin:0 0 14px;padding:8px 0;color:var(--lime)}
+.mobile-online-shell{padding-block:env(safe-area-inset-top) env(safe-area-inset-bottom)}
+body{overscroll-behavior-y:contain}button{touch-action:manipulation}
+@media(max-width:800px){.shell .page-heading,.shell .topbar{display:none}.shell main{padding:10px 14px 0}.shell .sidebar{padding:10px 12px}.nav-item{min-height:44px}.shell .hero{padding:19px}.shell input{font-size:16px}.shell .mode-options button{min-height:44px}.shell .hero-content .secondary{min-height:46px}.shell .modal{max-height:88dvh;overflow:auto}}

@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import {operate,view,total} from '../lib/game.js';
+const s={}; const now=Date.now();const act=(id,a)=>operate(s,id,a,now);
+for(const id of ['a','b','c'])act(id,{type:'register',name:'Игрок '+id});
+act('a',{type:'search'});assert.equal(view(s,'a',now).searching,true);
+act('b',{type:'search'});assert.equal(s.matches.length,1);assert.equal(s.queue.length,0);
+act('c',{type:'search'});assert.equal(s.queue.length,1);
+const m=s.matches[0];assert.throws(()=>act('a',{type:'submit',darts:[20,20,20],expected:0}));
+for(const id of ['a','b'])act(id,{type:'ready'});
+const first=m.ids[m.turn],second=m.ids[1-m.turn];
+assert.throws(()=>act(second,{type:'submit',darts:[20,20,20],expected:0}));
+assert.throws(()=>act(first,{type:'submit',darts:[20,99,20],expected:0}));
+for(let round=0;round<10;round++)for(const id of [first,second]){act(id,{type:'submit',darts:id===first?[60,60,60]:[20,40,0],expected:round});assert.throws(()=>act(id,{type:'submit',darts:[60,60,60],expected:round}));}
+assert.equal(m.finished,true);assert.equal(m.winner,first);assert.equal(total(m.scores[first]),1800);
+assert.equal(view(s,first,now).stats.wins,1);
+act(first,{type:'search'});assert.equal(s.matches.length,2);assert.equal(view(s,first,now).match.players.length,2);
+act(first,{type:'resign'});assert.equal(s.matches[1].winner,'c');
+assert.equal(JSON.stringify(view(s,'a',now)).includes('Игрок b'),true);
+const tie={};for(const id of ['x','y']){operate(tie,id,{type:'register',name:'Игрок '+id},now);operate(tie,id,{type:'search'},now)};
+for(const id of ['x','y'])operate(tie,id,{type:'ready'},now);
+for(let i=0;i<20;i++){const g=tie.matches[0],id=g.ids[g.turn];operate(tie,id,{type:'submit',darts:[0,0,0],expected:g.scores[id].length},now)}assert.equal(tie.matches[0].winner,null);
+console.log('PASS: matchmaking, readiness, turn order, score validation, duplicate protection, 10 rounds, win, tie, replay, resignation');

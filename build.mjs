@@ -1,0 +1,5 @@
+import {build} from 'esbuild';
+import {cpSync, mkdirSync} from 'node:fs';
+mkdirSync('build/assets',{recursive:true});
+cpSync('mobile/index.html','build/assets/index.html');
+await build({entryPoints:['mobile/main.tsx'],bundle:true,jsx:'automatic',minify:true,target:'chrome100',define:{'process.env.NEXT_PUBLIC_ARENA_OFFLINE':'"true"'},outfile:'build/assets/app.js'});

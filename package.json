@@ -1,0 +1,9 @@
+{
+  "name":"darts-arena-play",
+  "version":"1.4.0",
+  "private":true,
+  "type":"module",
+  "scripts":{"test":"node tests/game.mjs && node tests/mobile.mjs","build":"node build.mjs"},
+  "dependencies":{"react":"19.2.6","react-dom":"19.2.6","lucide-react":"1.31.0"},
+  "devDependencies":{"esbuild":"0.28.2"}
+}
