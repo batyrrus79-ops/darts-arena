@@ -1,6 +1,6 @@
 {
   "name":"darts-arena-play",
-  "version":"1.4.0",
+  "version":"1.4.1",
   "private":true,
   "type":"module",
   "scripts":{"test":"node tests/game.mjs && node tests/mobile.mjs","build":"node build.mjs"},
