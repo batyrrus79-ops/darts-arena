@@ -1,4 +1,4 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="pro.tyrnir.darts" android:versionCode="6" android:versionName="1.4.1">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="pro.tyrnir.darts" android:versionCode="7" android:versionName="1.5.0">
     <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="36"/>
     <application android:allowBackup="false" android:usesCleartextTraffic="false" android:icon="@drawable/icon" android:label="Дартс Арена" android:theme="@android:style/Theme.Material.NoActionBar">
         <activity android:name=".MainActivity" android:exported="true" android:windowSoftInputMode="adjustResize">

@@ -1,3 +1,5 @@
+import {execFileSync} from "node:child_process";
+execFileSync("python3",["guide/prepare.py"],{stdio:"inherit"});
 import {build} from 'esbuild';
 import {cpSync, mkdirSync} from 'node:fs';
 mkdirSync('build/assets',{recursive:true});

@@ -23,7 +23,7 @@ mv build/module/AndroidManifest.xml build/module/manifest/
 javac -source 8 -target 8 -cp "$SDK" -d build/classes android/src/*.java
 "$BT/d8" --release --min-api 26 --lib "$SDK" --output build/module/dex build/classes/pro/tyrnir/darts/*.class
 (cd build/module && zip -qr ../base.zip .)
-aab=build/out/Darts-Arena-1.4.1-unsigned.aab
+aab=build/out/Darts-Arena-1.5.0-unsigned.aab
 java -jar "$BUNDLETOOL" build-bundle --modules=build/base.zip --output="$aab"
 java -jar "$BUNDLETOOL" validate --bundle="$aab"
 java -jar "$BUNDLETOOL" dump manifest --bundle="$aab" > build/manifest.xml

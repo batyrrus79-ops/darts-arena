@@ -30,6 +30,13 @@ public final class MainActivity extends Activity {
         web.setWebViewClient(new WebViewClient() {
             @Override public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest req) {
                 String url = req.getUrl().toString();
+                if (url.startsWith(ORIGIN)) {
+                    String asset = url.substring(ORIGIN.length());
+                    if (asset.matches("(board|page)[0-9]{1,2}[.]png")) {
+                        try { return new WebResourceResponse("image/png", null, getAssets().open(asset)); }
+                        catch (IOException ignored) {}
+                    }
+                }
                 for (String file : new String[]{"index.html","app.js","app.css"}) {
                     if (url.equals(ORIGIN + file)) {
                         String mime = file.endsWith(".js") ? "application/javascript" :
